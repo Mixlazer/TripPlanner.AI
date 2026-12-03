@@ -1,0 +1,111 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": true,
+  "panels": [
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] } }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "id": 1,
+      "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto", "wideLayout": true },
+      "pluginVersion": "11.1.4",
+      "targets": [{ "expr": "sum(rate(tripplanner_llm_calls_total[5m]))", "legendFormat": "LLM calls/sec", "refId": "A" }],
+      "title": "LLM calls/sec",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "orange", "value": 1 }] } }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "id": 2,
+      "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto", "wideLayout": true },
+      "pluginVersion": "11.1.4",
+      "targets": [{ "expr": "sum(increase(tripplanner_llm_retries_total[30m])) + sum(increase(tripplanner_agent_retries_total[30m]))", "legendFormat": "retries", "refId": "A" }],
+      "title": "Retries / 30m",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "red", "value": 1 }] } }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "id": 3,
+      "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto", "wideLayout": true },
+      "pluginVersion": "11.1.4",
+      "targets": [{ "expr": "sum(increase(tripplanner_agent_hallucination_blocks_total[30m])) + sum(increase(tripplanner_guardrail_blocks_total[30m]))", "legendFormat": "blocks", "refId": "A" }],
+      "title": "Hallucination / guardrail blocks",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ms", "color": { "mode": "palette-classic" } }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 4 },
+      "id": 4,
+      "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "single", "sort": "none" } },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(tripplanner_llm_latency_seconds_bucket[5m])) by (le, model)) * 1000", "legendFormat": "p50 {{model}}", "refId": "A" },
+        { "expr": "histogram_quantile(0.95, sum(rate(tripplanner_llm_latency_seconds_bucket[5m])) by (le, model)) * 1000", "legendFormat": "p95 {{model}}", "refId": "B" },
+        { "expr": "histogram_quantile(0.99, sum(rate(tripplanner_llm_latency_seconds_bucket[5m])) by (le, model)) * 1000", "legendFormat": "p99 {{model}}", "refId": "C" }
+      ],
+      "title": "LLM latency p50 / p95 / p99",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ms", "color": { "mode": "palette-classic" } }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 4 },
+      "id": 5,
+      "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "single", "sort": "none" } },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(tripplanner_agent_node_duration_seconds_bucket[5m])) by (le, agent)) * 1000", "legendFormat": "p50 {{agent}}", "refId": "A" },
+        { "expr": "histogram_quantile(0.95, sum(rate(tripplanner_agent_node_duration_seconds_bucket[5m])) by (le, agent)) * 1000", "legendFormat": "p95 {{agent}}", "refId": "B" },
+        { "expr": "histogram_quantile(0.99, sum(rate(tripplanner_agent_node_duration_seconds_bucket[5m])) by (le, agent)) * 1000", "legendFormat": "p99 {{agent}}", "refId": "C" }
+      ],
+      "title": "Agent latency p50 / p95 / p99",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" } }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 11 },
+      "id": 6,
+      "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "single", "sort": "none" } },
+      "targets": [
+        { "expr": "sum by (status) (increase(tripplanner_llm_calls_total[10m]))", "legendFormat": "LLM {{status}}", "refId": "A" },
+        { "expr": "sum by (status) (increase(tripplanner_agent_node_runs_total[10m]))", "legendFormat": "agent {{status}}", "refId": "B" }
+      ],
+      "title": "LLM and agent outcomes",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" } }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 11 },
+      "id": 7,
+      "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "single", "sort": "none" } },
+      "targets": [
+        { "expr": "sum by (path, method) (rate(tripplanner_api_requests_total[5m]))", "legendFormat": "{{method}} {{path}}", "refId": "A" },
+        { "expr": "tripplanner_active_planning_jobs", "legendFormat": "active planning jobs", "refId": "B" }
+      ],
+      "title": "API and planning load",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["tripplanner", "llmops", "agents"],
+  "templating": { "list": [] },
+  "time": { "from": "now-30m", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "TripPlanner.AI LLMOps / Agentic Health",
+  "uid": "tripplanner-llmops",
+  "version": 1,
+  "weekStart": ""
+}

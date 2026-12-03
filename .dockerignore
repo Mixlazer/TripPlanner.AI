@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.logs
+.tools
+.playwright-cli
+output
+ufa-metro
+**/node_modules
+**/.venv*
+**/__pycache__
+**/.pytest_cache
+**/dist

@@ -1,0 +1,11 @@
+[project]
+name = "tripplanner-shared"
+version = "0.1.0"
+description = "Shared contracts for TripPlanner.AI"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.6,<3"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+

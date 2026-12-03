@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.venv*/
+output/
+.playwright-cli/
+dist/
+build/
+*.egg-info/
+
+# Node
+node_modules/
+apps/tma/dist/
+.vite/
+
+# Env
+.env
+.env.*
+!.env.example
+.logs/
+.tools/
+ufa-metro/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store

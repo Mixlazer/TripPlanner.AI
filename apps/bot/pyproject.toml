@@ -1,0 +1,11 @@
+[project]
+name = "tripplanner-bot"
+version = "0.1.0"
+description = "Telegram bot shell for TripPlanner.AI"
+requires-python = ">=3.10"
+dependencies = ["aiogram>=3.4,<4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
