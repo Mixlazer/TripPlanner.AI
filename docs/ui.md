@@ -1,30 +1,13 @@
-# UI
+# Интерфейс
 
-The UI is a mobile-first Telegram Mini App, not a landing page.
+Планировщик работает в браузере и внутри Telegram. На узком экране форма идёт одной колонкой, на широком карта и параметры расположены рядом. Планирование запускается из той же формы.
 
-Palette:
+- Добавьте от 2 до 5 городов. Для возврата в город добавьте его после следующей остановки.
+- Задайте даты, число путешественников, бюджет в рублях и ночи в каждом городе. На каждый переезд закладывается один день.
+- Используйте кнопку фильтров для выбора видов транспорта и переключатель под полями для сортировки.
+- Сравните предложения по сегментам и городам. Ссылки открывают сайт источника. Статус предложения показывает, можно ли полагаться на его доступность.
+- Добавляйте активности счётчиками на карточках. Итог пересчитывается для всей группы.
 
-- Background: `#FFF7EF`
-- Surface: `#FFFFFF`
-- Surface warm: `#FFF1E2`
-- Primary accent: `#F4A261`
-- Secondary accent: `#E9C46A`
-- Soft green: `#A8D5BA`
-- Soft coral: `#F6B1A2`
-- Text primary: `#2F2A26`
-- Text secondary: `#776D63`
-- Border: `#EADDD0`
-- Error: `#D96C5F`
-- Success: `#6DAF84`
+Черновик и результат хранятся в браузере. Изменение любого параметра расчёта скрывает результат предыдущего запроса. При недоступности тайлов OpenStreetMap карта заменяется схемой маршрута.
 
-Implemented screens are currently composed in one mobile flow:
-
-- Route builder.
-- Schematic map.
-- Dates and budget.
-- Nights per destination.
-- Ranking preference.
-- Results by segment and city.
-
-Future UI split should preserve the same data model while moving sections into route-level screens.
-
+В интерфейсе используются светлые поверхности `#EEF5F3` и `#FFFFFF`, акцент `#08665A` и основной текст `#162C29`. Для интерактивных элементов предусмотрено видимое состояние фокуса.
