@@ -4,7 +4,11 @@
 
 [Быстрый старт](#быстрый-старт) · [Интерфейс](docs/ui.md) · [Проверки](#проверки) · [Архитектура](docs/architecture.md) · [API](docs/api-contracts.md)
 
-![Планировщик TripPlanner.AI с маршрутом Москва → Казань](assets/planner-preview.png)
+![Планировщик TripPlanner.AI в дизайне Liquid Glass (Москва → Казань → Санкт-Петербург)](assets/planner-preview.png)
+
+| Сводка маршрута и билеты | Достопримечательности и места |
+| --- | --- |
+| ![Сводка маршрута и предложения по транспорту](assets/planner-results.png) | ![Подборка достопримечательностей и мест](assets/planner-activities.png) |
 
 ## Возможности
 

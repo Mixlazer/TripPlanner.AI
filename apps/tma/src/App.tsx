@@ -6,6 +6,7 @@ import { labels, modeLabels, rankingLabels, statusLabels, type Lang } from "./i1
 import type { ActivityOffer, CitySuggestion, RankingMode, TripCreate, TripStored, TransportMode } from "./types";
 
 const defaultModes: TransportMode[] = ["avia", "train", "bus", "car", "taxi"];
+const rankingModes: RankingMode[] = ["balanced", "cheapest", "fastest", "comfort"];
 const RouteMap = lazy(() => import("./RouteMap"));
 const tripDraftStorageKey = "tripplanner_tma_state_v2";
 const resultCacheVersion = 4;
@@ -244,20 +245,37 @@ function TripPlannerApp() {
     });
   };
 
+  const activeRankingIndex = Math.max(0, rankingModes.indexOf(ranking));
+  const hasCustomFilters = modes.length < defaultModes.length;
+
   return (
-    <main className="app-shell">
+    <main
+      className="app-shell"
+      onPointerMove={(event) => {
+        const x = Math.round((event.clientX / Math.max(window.innerWidth, 1)) * 100);
+        const y = Math.round((event.clientY / Math.max(window.innerHeight, 1)) * 100);
+        document.documentElement.style.setProperty("--pointer-x", `${x}%`);
+        document.documentElement.style.setProperty("--pointer-y", `${y}%`);
+      }}
+    >
       <header className="topbar">
         <div>
           <p className="eyebrow">{t.appMode}</p>
-          <div className="brand"><span className="brand-mark"><Route size={21} /></span>TripPlanner<span className="brand-accent">.AI</span></div>
+          <div className="brand"><span className="brand-mark"><Route size={20} /></span>TripPlanner<span className="brand-accent">.AI</span></div>
         </div>
         <div className="topbar-actions">
           <button className="language-button" aria-label={lang === "ru" ? "Switch to English" : "Переключить на русский"} onClick={() => setLang((current) => (current === "ru" ? "en" : "ru"))}>
-            <Globe2 size={16} />
+            <Globe2 size={15} />
             {lang === "ru" ? "EN" : "RU"}
           </button>
-          <button className="icon-button" aria-label={t.filters} aria-expanded={filtersOpen} aria-controls="transport-filters" onClick={() => setFiltersOpen(open => !open)}>
-            <Filter size={18} />
+          <button
+            className={`icon-button ${filtersOpen ? "is-open" : ""} ${hasCustomFilters ? "has-active-filters" : ""}`}
+            aria-label={t.filters}
+            aria-expanded={filtersOpen}
+            aria-controls="transport-filters"
+            onClick={() => setFiltersOpen(open => !open)}
+          >
+            <Filter size={17} />
           </button>
         </div>
       </header>
@@ -268,11 +286,11 @@ function TripPlannerApp() {
       </section>
 
       <fieldset className="planner-fields" disabled={planning.isPending} aria-label={t.heroTitle}>
-      <section className="panel" id="transport-filters" hidden={!filtersOpen}>
-        <div className="section-title"><Filter size={18} /><h2>{t.filters}</h2></div>
+      <section className="panel filter-panel" id="transport-filters" hidden={!filtersOpen}>
+        <div className="section-title"><Filter size={18} /><h2>{t.filters}</h2><span>{modes.length}/{defaultModes.length}</span></div>
         <div className="transport-options">
           {defaultModes.map(mode => (
-            <label key={mode}>
+            <label key={mode} className={modes.includes(mode) ? "is-checked" : ""}>
               <input type="checkbox" checked={modes.includes(mode)} onChange={() => setModes(current =>
                 defaultModes.filter(item => item === mode ? !current.includes(item) : current.includes(item)),
               )} />
@@ -376,9 +394,10 @@ function TripPlannerApp() {
             </label>
           ))}
         </div>
-        <div className="segmented">
-          {(["balanced", "cheapest", "fastest", "comfort"] as RankingMode[]).map((mode) => (
-            <button className={ranking === mode ? "active" : ""} aria-pressed={ranking === mode} key={mode} onClick={() => setRanking(mode)}>
+        <div className="segmented" style={{ "--active-index": activeRankingIndex } as React.CSSProperties}>
+          <span className="segmented-glider" aria-hidden="true" />
+          {rankingModes.map((mode) => (
+            <button type="button" className={ranking === mode ? "active" : ""} aria-pressed={ranking === mode} key={mode} onClick={() => setRanking(mode)}>
               {rankingLabels[lang][mode]}
             </button>
           ))}

@@ -37,8 +37,9 @@ function FallbackMap({ cities, emptyText }: RouteMapProps) {
         <svg className="route-svg" viewBox="0 0 360 190" role="img" aria-label="Маршрут по городам">
           <defs>
             <linearGradient id="routeLine" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0%" stopColor="#F4A261" />
-              <stop offset="100%" stopColor="#6DAF84" />
+              <stop offset="0%" stopColor="#007AFF" />
+              <stop offset="55%" stopColor="#06B6D4" />
+              <stop offset="100%" stopColor="#6366F1" />
             </linearGradient>
           </defs>
           <path d="M24 52 C82 18 128 70 184 36 S292 45 336 24" className="map-river" />
@@ -113,13 +114,19 @@ export default function RouteMap({ cities, emptyText }: RouteMapProps) {
           iconAnchor: [15, 15],
         }),
       })
-        .bindTooltip(label, { permanent: points.length <= 3, direction: "top", offset: [0, -12] })
+        .bindTooltip(label, {
+          permanent: points.length <= 3,
+          direction: "top",
+          offset: [0, -14],
+          className: "glass-map-tooltip",
+        })
         .addTo(layer);
     });
 
     if (points.length > 1) {
-      L.polyline(points, { color: "#087f75", weight: 5, opacity: 0.92 }).addTo(layer);
-      map.fitBounds(L.latLngBounds(points), { padding: [34, 34], maxZoom: 8 });
+      L.polyline(points, { color: "rgba(0, 122, 255, 0.24)", weight: 12, opacity: 1, lineCap: "round", lineJoin: "round" }).addTo(layer);
+      L.polyline(points, { color: "#007AFF", weight: 4.5, opacity: 0.96, lineCap: "round", lineJoin: "round" }).addTo(layer);
+      map.fitBounds(L.latLngBounds(points), { padding: [36, 36], maxZoom: 8 });
     } else {
       map.setView(points[0], 8);
     }
